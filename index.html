@@ -3,151 +3,784 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manpreet Kaur Portfolio</title>
+    <title>Manpreet Kaur — Portfolio</title>
+    <meta name="description" content="Portfolio of Manpreet Kaur, ITI COPA student from Ropar, Punjab. Skilled in HTML, CSS, MS Office, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #09090b; color: #ffffff; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        body {
-            background: #f4f7fb;
-            color: #333;
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-on-scroll.visible.delay-1 { transition-delay: 0.1s; }
+        .animate-on-scroll.visible.delay-2 { transition-delay: 0.2s; }
+        .animate-on-scroll.visible.delay-3 { transition-delay: 0.3s; }
+        .animate-on-scroll.visible.delay-4 { transition-delay: 0.4s; }
+        .animate-on-scroll.visible.delay-5 { transition-delay: 0.5s; }
+
+        .hero-fade { animation: fadeInUp 0.8s ease-out 0.2s both; }
+        .hero-fade-2 { animation: fadeInUp 0.8s ease-out 0.4s both; }
+        .hero-fade-3 { animation: fadeInUp 0.8s ease-out 0.6s both; }
+        .hero-fade-4 { animation: fadeInUp 0.8s ease-out 0.8s both; }
+        .nav-fade { animation: fadeIn 0.6s ease-out 0.1s both; }
+
+        /* Glass panel */
+        .glass-panel {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
         }
 
-        header {
-            background: linear-gradient(to right, #6a11cb, #2575fc);
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
+        /* Text gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #a5b4fc, #ffffff, #d4d4d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #6366f1, #d946ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        header h1 {
-            font-size: 40px;
-            margin-bottom: 10px;
+        /* Skill badge */
+        .skill-badge {
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.25);
+            color: #a5b4fc;
+            transition: all 0.4s ease;
+        }
+        .skill-badge:hover {
+            background: rgba(99,102,241,0.2);
+            border-color: rgba(99,102,241,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(99,102,241,0.15);
         }
 
-        header p {
-            font-size: 20px;
+        /* Card hover */
+        .info-card {
+            transition: all 0.5s ease;
+        }
+        .info-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
 
-        .container {
-            width: 80%;
-            margin: 30px auto;
+        /* Nav link */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #6366f1, #d946ef);
+            border-radius: 1px;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover { color: #ffffff; }
+
+        /* Avatar ring */
+        .avatar-ring {
+            position: relative;
+        }
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #d946ef, #6366f1);
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+            z-index: -1;
+        }
+        .avatar-ring::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #d946ef);
+            z-index: -2;
+            animation: pulse-ring 2.5s ease-out infinite;
         }
 
-        section {
-            background: white;
-            margin-bottom: 20px;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(99,102,241,0.3), transparent);
         }
 
-        h2 {
-            color: #2575fc;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #2575fc;
-            display: inline-block;
-            padding-bottom: 5px;
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .mobile-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .mobile-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
         }
 
-        .about p, .education p, .contact p {
-            font-size: 18px;
-            line-height: 1.6;
+        /* Floating shapes */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
         }
 
-        .skills ul {
-            list-style: none;
-            padding: 0;
+        /* Timeline dot */
+        .timeline-dot {
+            position: relative;
+        }
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background: #6366f1;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(99,102,241,0.5);
+        }
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 22px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: rgba(99,102,241,0.2);
+        }
+        .timeline-dot:last-child::after { display: none; }
+
+        /* Contact item */
+        .contact-item {
+            transition: all 0.3s ease;
+        }
+        .contact-item:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateX(4px);
         }
 
-        .skills li {
-            background: #2575fc;
-            color: white;
-            display: inline-block;
-            margin: 8px;
-            padding: 10px 15px;
-            border-radius: 20px;
-            font-size: 16px;
+        /* Button glow */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #6366f1, #d946ef);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .btn-glow:hover::before {
+            opacity: 1;
+        }
+        .btn-glow span {
+            position: relative;
+            z-index: 1;
         }
 
-        footer {
-            text-align: center;
-            background: #2575fc;
-            color: white;
-            padding: 15px;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                width: 95%;
-            }
-
-            header h1 {
-                font-size: 30px;
-            }
-
-            header p {
-                font-size: 18px;
-            }
+        /* Noise texture overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.015;
+            mix-blend-mode: overlay;
         }
     </style>
 </head>
-<body>
+<body class="antialiased">
 
-    <header>
-        <h1>Manpreet Kaur</h1>
-        <p>ITI COPA Student</p>
-    </header>
+    <!-- Noise texture -->
+    <svg class="noise-overlay" width="100%" height="100%">
+        <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter>
+        <rect width="100%" height="100%" filter="url(#noise)"/>
+    </svg>
 
-    <div class="container">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-fade" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(9,9,11,0.8); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500 flex items-center justify-center text-white font-semibold text-sm group-hover:shadow-lg group-hover:shadow-indigo-500/25 transition-all duration-300">
+                        M
+                    </div>
+                    <span class="text-white font-medium text-sm tracking-tight hidden sm:block">Manpreet Kaur</span>
+                </a>
 
-        <section class="about">
-            <h2>About Me</h2>
-            <p>
-                Hello! My name is <strong>Manpreet Kaur</strong>. I am currently doing 
-                <strong>ITI COPA</strong>. I belong to <strong>Samrauli village</strong> in 
-                <strong>District Ropar</strong>. I am interested in computers, technology, 
-                and learning new skills in the IT field.
-            </p>
-        </section>
+                <!-- Desktop links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-zinc-400 text-sm font-medium">About</a>
+                    <a href="#education" class="nav-link text-zinc-400 text-sm font-medium">Education</a>
+                    <a href="#skills" class="nav-link text-zinc-400 text-sm font-medium">Skills</a>
+                    <a href="#contact" class="nav-link text-zinc-400 text-sm font-medium">Contact</a>
+                </div>
 
-        <section class="education">
-            <h2>Education</h2>
-            <p><strong>Course:</strong> ITI COPA</p>
-            <p><strong>Institute:</strong> ITI</p>
-            <p><strong>Location:</strong> Ropar</p>
-        </section>
+                <!-- Mobile hamburger -->
+                <button id="menuBtn" class="md:hidden text-zinc-400 hover:text-white transition-colors p-2 -mr-2" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-        <section class="skills">
-            <h2>Skills</h2>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Basic Computer Knowledge</li>
-                <li>MS Word</li>
-                <li>Internet</li>
-                <li>Typing</li>
-            </ul>
-        </section>
+    <!-- Mobile menu overlay -->
+    <div id="menuOverlay" class="mobile-overlay fixed inset-0 z-50 bg-black/60" style="backdrop-filter: blur(4px);"></div>
 
-        <section class="contact">
-            <h2>Contact</h2>
-            <p><strong>Name:</strong> Manpreet Kaur</p>
-            <p><strong>Village:</strong> Samrauli</p>
-            <p><strong>District:</strong> Ropar</p>
-            <p><strong>Course:</strong> ITI COPA</p>
-        </section>
-
+    <!-- Mobile menu panel -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 z-50 w-72 bg-zinc-900/95 border-l border-white/5" style="backdrop-filter: blur(20px);">
+        <div class="flex items-center justify-between p-5 border-b border-white/5">
+            <span class="text-white font-medium text-sm">Menu</span>
+            <button id="closeMenuBtn" class="text-zinc-400 hover:text-white transition-colors p-1" aria-label="Close menu">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div class="flex flex-col p-5 gap-1">
+            <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium">
+                <i data-lucide="user" class="w-4 h-4"></i> About
+            </a>
+            <a href="#education" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i> Education
+            </a>
+            <a href="#skills" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium">
+                <i data-lucide="zap" class="w-4 h-4"></i> Skills
+            </a>
+            <a href="#contact" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium">
+                <i data-lucide="mail" class="w-4 h-4"></i> Contact
+            </a>
+        </div>
     </div>
 
-    <footer>
-        <p>© 2026 Manpreet Kaur | Portfolio Page</p>
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Background effects -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="floating-shape w-96 h-96 bg-indigo-500/10 top-1/4 -left-48" style="animation-delay: 0s;"></div>
+            <div class="floating-shape w-80 h-80 bg-fuchsia-500/8 bottom-1/4 -right-40" style="animation-delay: 2s;"></div>
+            <div class="floating-shape w-64 h-64 bg-indigo-400/5 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: 4s;"></div>
+        </div>
+        <!-- Radial gradient -->
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 40%, rgba(99,102,241,0.08) 0%, transparent 60%);"></div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-3xl mx-auto">
+            <!-- Avatar -->
+            <div class="hero-fade flex justify-center mb-8">
+                <div class="avatar-ring w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-gradient-to-br from-indigo-500/30 to-fuchsia-500/30 flex items-center justify-center">
+                        <span class="text-4xl sm:text-5xl font-light text-white">M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status badge -->
+            <div class="hero-fade-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-medium text-zinc-400 tracking-wide">ITI COPA Student</span>
+            </div>
+
+            <!-- Name -->
+            <h1 class="hero-fade-2 text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] mb-5">
+                <span class="text-gradient">Manpreet Kaur</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="hero-fade-3 text-base sm:text-lg font-light text-zinc-400 leading-relaxed max-w-lg mx-auto mb-10">
+                Aspiring IT professional from <span class="text-zinc-300">Samrauli, Ropar</span> — passionate about computers, technology, and building digital skills.
+            </p>
+
+            <!-- CTA buttons -->
+            <div class="hero-fade-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="#about" class="btn-glow bg-white text-black px-7 py-3.5 rounded-full text-sm font-medium hover:shadow-lg hover:shadow-white/10 transition-all duration-300 flex items-center gap-2">
+                    <span class="flex items-center gap-2">Know More <i data-lucide="arrow-down" class="w-4 h-4"></i></span>
+                </a>
+                <a href="#contact" class="glass-panel px-7 py-3.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i> Get in Touch
+                </a>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="hero-fade-4 mt-16 flex flex-col items-center gap-2">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-600 font-medium">Scroll</span>
+                <div class="w-5 h-8 rounded-full border border-zinc-700 flex items-start justify-center p-1.5">
+                    <div class="w-1 h-2 rounded-full bg-zinc-500 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="relative py-20 sm:py-28">
+        <div class="section-divider max-w-6xl mx-auto mb-20 sm:mb-28"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="animate-on-scroll mb-12 sm:mb-16">
+                <span class="text-xs font-medium uppercase tracking-[0.15em] text-indigo-400 mb-3 block">01 — About</span>
+                <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-gradient">About Me</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+                <!-- Text content -->
+                <div class="lg:col-span-3 animate-on-scroll delay-1">
+                    <p class="text-base sm:text-lg font-light text-zinc-400 leading-relaxed mb-6">
+                        Hello! My name is <span class="text-white font-normal">Manpreet Kaur</span>. I am currently pursuing 
+                        <span class="text-white font-normal">ITI COPA</span> (Computer Operator and Programming Assistant), 
+                        building a strong foundation in the IT field.
+                    </p>
+                    <p class="text-base sm:text-lg font-light text-zinc-400 leading-relaxed mb-6">
+                        I belong to <span class="text-white font-normal">Samrauli village</span> in 
+                        <span class="text-white font-normal">District Ropar, Punjab</span>. I am deeply interested in 
+                        computers, technology, and continuously learning new skills to grow in the IT domain.
+                    </p>
+                    <p class="text-base sm:text-lg font-light text-zinc-400 leading-relaxed">
+                        My goal is to become a skilled IT professional who can contribute meaningfully to the digital world. 
+                        I believe in consistent learning and hard work.
+                    </p>
+                </div>
+
+                <!-- Quick info cards -->
+                <div class="lg:col-span-2 grid grid-cols-2 gap-3 animate-on-scroll delay-2">
+                    <div class="info-card glass-panel rounded-2xl p-5 text-center">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-indigo-400 mx-auto mb-2.5"></i>
+                        <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium mb-1">Location</p>
+                        <p class="text-sm text-zinc-300 font-normal">Ropar, Punjab</p>
+                    </div>
+                    <div class="info-card glass-panel rounded-2xl p-5 text-center">
+                        <i data-lucide="book-open" class="w-5 h-5 text-fuchsia-400 mx-auto mb-2.5"></i>
+                        <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium mb-1">Course</p>
+                        <p class="text-sm text-zinc-300 font-normal">ITI COPA</p>
+                    </div>
+                    <div class="info-card glass-panel rounded-2xl p-5 text-center">
+                        <i data-lucide="heart" class="w-5 h-5 text-rose-400 mx-auto mb-2.5"></i>
+                        <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium mb-1">Interest</p>
+                        <p class="text-sm text-zinc-300 font-normal">Technology</p>
+                    </div>
+                    <div class="info-card glass-panel rounded-2xl p-5 text-center">
+                        <i data-lucide="target" class="w-5 h-5 text-emerald-400 mx-auto mb-2.5"></i>
+                        <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium mb-1">Goal</p>
+                        <p class="text-sm text-zinc-300 font-normal">IT Professional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION SECTION ===== -->
+    <section id="education" class="relative py-20 sm:py-28">
+        <div class="section-divider max-w-6xl mx-auto mb-20 sm:mb-28"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="animate-on-scroll mb-12 sm:mb-16">
+                <span class="text-xs font-medium uppercase tracking-[0.15em] text-fuchsia-400 mb-3 block">02 — Education</span>
+                <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-gradient">Education</h2>
+            </div>
+
+            <div class="max-w-2xl">
+                <!-- Timeline -->
+                <div class="relative pl-8 border-l border-indigo-500/20">
+                    <div class="timeline-dot pb-10 animate-on-scroll delay-1">
+                        <div class="info-card glass-panel rounded-2xl p-6 sm:p-7">
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                    Currently Pursuing
+                                </span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-medium text-white mb-2">ITI — COPA</h3>
+                            <p class="text-sm text-zinc-500 font-light mb-4">Computer Operator and Programming Assistant</p>
+                            <div class="flex flex-wrap gap-x-6 gap-y-2">
+                                <div class="flex items-center gap-2 text-sm text-zinc-400">
+                                    <i data-lucide="building" class="w-4 h-4 text-zinc-500"></i>
+                                    <span>ITI Ropar</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-zinc-400">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-zinc-500"></i>
+                                    <span>Ropar, Punjab</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="relative py-20 sm:py-28">
+        <div class="section-divider max-w-6xl mx-auto mb-20 sm:mb-28"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="animate-on-scroll mb-12 sm:mb-16">
+                <span class="text-xs font-medium uppercase tracking-[0.15em] text-emerald-400 mb-3 block">03 — Skills</span>
+                <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-gradient">Skills & Tools</h2>
+            </div>
+
+            <!-- Skill badges -->
+            <div class="animate-on-scroll delay-1 flex flex-wrap gap-3 mb-14">
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="code" class="w-4 h-4"></i> HTML
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="palette" class="w-4 h-4"></i> CSS
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> MS Word
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="table" class="w-4 h-4"></i> MS Excel
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="monitor" class="w-4 h-4"></i> Basic Computer
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4"></i> Internet
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="keyboard" class="w-4 h-4"></i> Typing
+                </span>
+                <span class="skill-badge px-5 py-2.5 rounded-full text-sm font-medium cursor-default flex items-center gap-2">
+                    <i data-lucide="presentation" class="w-4 h-4"></i> MS PowerPoint
+                </span>
+            </div>
+
+            <!-- Skill detail cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="info-card glass-panel rounded-2xl p-6 animate-on-scroll delay-1">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-white mb-2">Web Basics</h3>
+                    <p class="text-sm font-light text-zinc-500 leading-relaxed">Understanding of HTML structure and CSS styling for creating web pages.</p>
+                </div>
+                <div class="info-card glass-panel rounded-2xl p-6 animate-on-scroll delay-2">
+                    <div class="w-10 h-10 rounded-xl bg-fuchsia-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="file-spreadsheet" class="w-5 h-5 text-fuchsia-400"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-white mb-2">Office Suite</h3>
+                    <p class="text-sm font-light text-zinc-500 leading-relaxed">Proficient in MS Word, Excel, and PowerPoint for documentation and data tasks.</p>
+                </div>
+                <div class="info-card glass-panel rounded-2xl p-6 animate-on-scroll delay-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="wifi" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-white mb-2">Digital Literacy</h3>
+                    <p class="text-sm font-light text-zinc-500 leading-relaxed">Comfortable with internet browsing, email, online tools, and basic computer operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="relative py-20 sm:py-28">
+        <div class="section-divider max-w-6xl mx-auto mb-20 sm:mb-28"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="animate-on-scroll mb-12 sm:mb-16">
+                <span class="text-xs font-medium uppercase tracking-[0.15em] text-rose-400 mb-3 block">04 — Contact</span>
+                <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-gradient">Get in Touch</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Contact info -->
+                <div class="animate-on-scroll delay-1">
+                    <p class="text-base font-light text-zinc-400 leading-relaxed mb-8">
+                        Feel free to reach out if you'd like to connect, discuss opportunities, or just say hello. I'm always open to learning and growing.
+                    </p>
+
+                    <div class="space-y-2">
+                        <div class="contact-item flex items-center gap-4 p-4 rounded-xl transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="user" class="w-4 h-4 text-indigo-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-600 font-medium mb-0.5">Name</p>
+                                <p class="text-sm text-zinc-300">Manpreet Kaur</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item flex items-center gap-4 p-4 rounded-xl transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-fuchsia-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-fuchsia-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-600 font-medium mb-0.5">Village</p>
+                                <p class="text-sm text-zinc-300">Samrauli, District Ropar</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item flex items-center gap-4 p-4 rounded-xl transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-600 font-medium mb-0.5">Course</p>
+                                <p class="text-sm text-zinc-300">ITI COPA</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item flex items-center gap-4 p-4 rounded-xl transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="building" class="w-4 h-4 text-rose-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-600 font-medium mb-0.5">Institute</p>
+                                <p class="text-sm text-zinc-300">ITI Ropar, Punjab</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA card -->
+                <div class="animate-on-scroll delay-2 flex items-center">
+                    <div class="w-full glass-panel rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+                        <!-- Decorative gradient -->
+                        <div class="absolute -top-20 -right-20 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-fuchsia-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-fuchsia-500/20 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="sparkles" class="w-7 h-7 text-indigo-400"></i>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-medium text-white mb-3 tracking-tight">Let's Connect</h3>
+                            <p class="text-sm font-light text-zinc-500 leading-relaxed mb-8 max-w-xs mx-auto">
+                                I'm eager to learn, collaborate, and take on new challenges in the IT field.
+                            </p>
+                            <a href="mailto:manpreet@example.com" class="btn-glow inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 rounded-full text-sm font-medium hover:shadow-lg hover:shadow-white/10 transition-all duration-300">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4"></i> Send a Message
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-t border-white/5 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500 flex items-center justify-center text-white font-semibold text-xs">
+                        M
+                    </div>
+                    <span class="text-sm text-zinc-500 font-light">© 2026 Manpreet Kaur</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#about" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">About</a>
+                    <a href="#education" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Education</a>
+                    <a href="#skills" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Skills</a>
+                    <a href="#contact" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Contact</a>
+                </div>
+                <p class="text-xs text-zinc-700 font-light">Made with <span class="text-rose-500">♥</span> in Ropar</p>
+            </div>
+        </div>
     </footer>
 
+    <!-- Back to top button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full glass-panel flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // === Mobile Menu ===
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // === Scroll Animations (IntersectionObserver) ===
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // === Active nav link on scroll ===
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveLink() {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active', 'text-white');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active', 'text-white');
+                        }
+                    });
+                }
+            });
+        }
+
+        // === Back to top button ===
+        const backToTop = document.getElementById('backToTop');
+
+        function updateBackToTop() {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        }
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // === Throttled scroll listener ===
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateActiveLink();
+                    updateBackToTop();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Run once on load
+        updateActiveLink();
+        updateBackToTop();
+
+        // === Keyboard accessibility for menu ===
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+    </script>
 </body>
 </html>
